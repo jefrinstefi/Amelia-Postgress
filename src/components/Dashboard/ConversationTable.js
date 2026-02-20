@@ -83,7 +83,7 @@ const fromDateString = fromDate.format('YYYY-MM-DD') + " 00:00";
       },
     };
 
-    fetch(`https://sincera-prod.amelia.com/api/get-analytics-data-paginated?start_date=${fromDateString}&end_date=${toDateString}&page=${pageData}&page_size=${rowsPerPage}`, requestOptions)
+    fetch(`https://ameliaapp.sincera.net/dev/api/get-analytics-data-paginated?start_date=${fromDateString}&end_date=${toDateString}&page=${pageData}&page_size=${rowsPerPage}`, requestOptions)
       .then((response) => {
                 if(response.status === 401) {
                       localStorage.clear();  // Clears all stored data
@@ -152,7 +152,7 @@ const fromDateString = fromDate.format('YYYY-MM-DD') + " 00:00";
     window.scroll(0, 0);
     const toDateString = toDate.format('YYYY-MM-DD') + " 23:59";
 const fromDateString = fromDate.format('YYYY-MM-DD') + " 00:00";
-    navigate('/conversationTable', { state: { data, action: "viewAll", filterValue: "" } });
+    // navigate('/conversationTable', { state: { data, action: "viewAll", filterValue: "" } });
               navigate('/conversationTable', { state: { message: data, action: "viewAll",filterValue: "" , count:data.length,fromDate: fromDateString ,toDate:toDateString, entry:'',filterColumn:""} });
 
     // navigate('/conversationTable', { state: { message: Avg.results , action: "filter",filterValue: entry.name } });
@@ -225,7 +225,7 @@ const fromDateString = fromDate.format('YYYY-MM-DD') + " 00:00";
       },
     };
 
-    fetch("https://sincera-prod.amelia.com/api/conversation-details/" + row.Conversation_ID, requestOptions)
+    fetch("https://ameliaapp.sincera.net/dev/api/conversation-details/" + row.Conversation_ID, requestOptions)
       .then((response) => {
                 if(response.status === 401) {
                       localStorage.clear();  // Clears all stored data

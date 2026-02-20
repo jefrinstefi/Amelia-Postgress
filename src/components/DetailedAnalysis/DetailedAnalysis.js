@@ -187,7 +187,7 @@ export default function ConversationAnalysis() {
       },
     };
 
-    fetch("https://sincera-prod.amelia.com/api/conversation-details/" + row, requestOptions)
+    fetch("https://ameliaapp.sincera.net/dev/api/conversation-details/" + row, requestOptions)
       .then((response) => {
                 if(response.status === 401) {
                       localStorage.clear();  // Clears all stored data

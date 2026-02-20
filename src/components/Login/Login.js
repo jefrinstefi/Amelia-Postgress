@@ -43,7 +43,7 @@ const handleLogin = async () => {
       })
     };
 
-    const response = await fetch("https://sincera-prod.amelia.com/api/get_token", requestOptions);
+    const response = await fetch("https://ameliaapp.sincera.net/dev/api/get_token", requestOptions);
 
     if (!response.ok) {
       setMessage(true); // show error message
@@ -92,7 +92,7 @@ const handleLogin = async () => {
       };
 
       const response = await fetch(
-        `https://sincera-prod.amelia.com/api/get-analysis-dates-from-db`,
+        `https://ameliaapp.sincera.net/dev/api/get-analysis-dates-from-db`,
         requestOptions
       );
 

@@ -101,7 +101,7 @@ const AmeliaInsightsPicker = () => {
 // let fromFormat = from.format("YYYY-MM-DD")+" 00:00";
 // let toFormat = to.format("YYYY-MM-DD")+" 00:00"
     const response = await fetch(
-      `https://sincera-prod.amelia.com/api/get-conversation-exports?start_date=${from}&end_date=${to}`,
+      `https://ameliaapp.sincera.net/dev/api/get-conversation-exports?start_date=${from}&end_date=${to}`,
       requestOptions
     );
 
@@ -136,7 +136,7 @@ const AmeliaInsightsPicker = () => {
 
       };
 
-      const response = await fetch( `https://sincera-prod.amelia.com/api/analyze-all?start_date=${from}&end_date=${to}`, requestOptions);
+      const response = await fetch( `https://ameliaapp.sincera.net/dev/api/analyze-all?start_date=${from}&end_date=${to}`, requestOptions);
       const result = await response.json();
 
       console.log("Analyze result:", result);
@@ -154,7 +154,7 @@ const AmeliaInsightsPicker = () => {
         },
       };
       const response = await fetch(
-        `https://sincera-prod.amelia.com/api/get-analysis-dates-from-db`,
+        `https://ameliaapp.sincera.net/dev/api/get-analysis-dates-from-db`,
         requestOptions
       );
 

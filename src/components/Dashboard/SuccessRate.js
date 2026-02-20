@@ -48,7 +48,7 @@ const fromDateString = fromDate.format('YYYY-MM-DD') + " 00:00";
     let pageData = localStorage.getItem('currentpageNumber');
     let rowsPerPage = localStorage.getItem('rowsperpage');
 
-    fetch(`https://sincera-prod.amelia.com/api/get-metrics-filtered-analytics-data-paginated?start_date=${fromDateString}&end_date=${toDateString}&page=${pageData}&page_size=${rowsPerPage}&filter_column_name=Conversation_Successful&filter_column_value=${entry}`, requestOptions)
+    fetch(`https://ameliaapp.sincera.net/dev/api/get-metrics-filtered-analytics-data-paginated?start_date=${fromDateString}&end_date=${toDateString}&page=${pageData}&page_size=${rowsPerPage}&filter_column_name=Conversation_Successful&filter_column_value=${entry}`, requestOptions)
       .then((response) =>{
                 if(response.status === 401) {
                       localStorage.clear();  // Clears all stored data

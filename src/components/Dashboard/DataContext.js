@@ -54,7 +54,7 @@ sethasInitializedValue(false);
         },
       };
 
-      const result = await fetch(`https://sincera-prod.amelia.com/api/conversations`, requestOptions)
+      const result = await fetch(`https://ameliaapp.sincera.net/dev/api/conversations`, requestOptions)
         .then(res => res.json());
 
       // console.log("Table result:", result);
@@ -81,7 +81,7 @@ sethasInitializedValue(false);
         redirect: "follow"
       };
 
-      const response = await fetch( `https://sincera-prod.amelia.com/api/analyze-all?start_date=${from}&end_date=${to}`, requestOptions);
+      const response = await fetch( `https://ameliaapp.sincera.net/dev/api/analyze-all?start_date=${from}&end_date=${to}`, requestOptions);
       const result = await response.json();
 
       console.log("Analyze result:", result);
@@ -108,7 +108,7 @@ sethasInitializedValue(false);
   //       },
   //     };
 
-  //     const result = await fetch(`https://sincera-prod.amelia.com/api/get-analytics-data?start_date=${from}&end_date=${to}`, requestOptions)
+  //     const result = await fetch(`https://ameliaapp.sincera.net/dev/api/get-analytics-data?start_date=${from}&end_date=${to}`, requestOptions)
   //       .then(res => res.json());
 
   //     console.log("Table result:", result);
@@ -134,7 +134,7 @@ sethasInitializedValue(false);
         },
       };
 
-      const result = await fetch(`https://sincera-prod.amelia.com/api/analytics-overview?startdate=${from}&enddate=${to}`, requestOptions)
+      const result = await fetch(`https://ameliaapp.sincera.net/dev/api/analytics-overview?startdate=${from}&enddate=${to}`, requestOptions)
         .then(res => res.json());
 
       console.log("Overview result:", result);
@@ -159,7 +159,7 @@ sethasInitializedValue(false);
         },
       };
 
-      const result = await fetch(`https://sincera-prod.amelia.com/api/get-business-metrics?start_date=${from}&end_date=${to}`, requestOptions)
+      const result = await fetch(`https://ameliaapp.sincera.net/dev/api/get-business-metrics?start_date=${from}&end_date=${to}`, requestOptions)
         .then(res => res.json());
 
       console.log("Overview result:", result);
@@ -183,7 +183,7 @@ sethasInitializedValue(false);
         },
       };
 
-      const result = await fetch(`https://sincera-prod.amelia.com/api/get-conversation-intent?start_date=${from}&end_date=${to}`, requestOptions)
+      const result = await fetch(`https://ameliaapp.sincera.net/dev/api/get-conversation-intent?start_date=${from}&end_date=${to}`, requestOptions)
         .then(res => res.json());
 
       console.log("Overview result:", result);
@@ -208,7 +208,7 @@ sethasInitializedValue(false);
         },
       };
 
-      const result = await fetch(`https://sincera-prod.amelia.com/api/get-misunderstanding-resolution-metrics?start_date=${from}&end_date=${to}`, requestOptions)
+      const result = await fetch(`https://ameliaapp.sincera.net/dev/api/get-misunderstanding-resolution-metrics?start_date=${from}&end_date=${to}`, requestOptions)
         .then(res => res.json());
 
       console.log("Overview result:", result);
@@ -232,7 +232,7 @@ sethasInitializedValue(false);
         },
       };
 
-      const result = await fetch(`https://sincera-prod.amelia.com/api/frustration-escalation-convosuccess-metrics?start_date=${from}&end_date=${to}`, requestOptions)
+      const result = await fetch(`https://ameliaapp.sincera.net/dev/api/frustration-escalation-convosuccess-metrics?start_date=${from}&end_date=${to}`, requestOptions)
         .then(res => res.json());
 
       console.log("Overview result:", result);
@@ -257,7 +257,7 @@ sethasInitializedValue(false);
         },
       };
 
-      const result = await fetch(`https://sincera-prod.amelia.com/api/get-grouped-escalation-metrics?start_date=${from}&end_date=${to}`, requestOptions)
+      const result = await fetch(`https://ameliaapp.sincera.net/dev/api/get-grouped-escalation-metrics?start_date=${from}&end_date=${to}`, requestOptions)
         .then(res => res.json());
 
       console.log("Overview result:", result);
@@ -282,7 +282,7 @@ sethasInitializedValue(false);
         },
       };
 
-      const result = await fetch(`https://sincera-prod.amelia.com/api/get-grouped-misunderstanding-metrics?start_date=${from}&end_date=${to}`, requestOptions)
+      const result = await fetch(`https://ameliaapp.sincera.net/dev/api/get-grouped-misunderstanding-metrics?start_date=${from}&end_date=${to}`, requestOptions)
         .then(res => res.json());
 
       console.log("Overview result:", result);

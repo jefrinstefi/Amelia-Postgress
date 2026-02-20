@@ -1,0 +1,267 @@
+import React, { useEffect, useState ,useRef} from "react";
+import './ConverationIntents.css'; // Import CSS
+import { Card, Typography, Grid } from "@mui/material";
+import {
+  Tooltip,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  TextField,
+  IconButton,
+  TablePagination,
+  Box,
+  useMediaQuery,
+  Button,
+  Breadcrumbs,
+  TableSortLabel, CircularProgress, Backdrop
+} from "@mui/material";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  ResponsiveContainer,
+  Label,
+  LabelList,
+  Cell
+} from "recharts";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import companyLogo from "../../assets/logo 1.png"; // Company logo
+import Acouser from "../../assets/Account circle.png";
+import dayjs from "dayjs";
+
+const sampleData = [
+  { name: "Escalation Name1", value: 4 },
+  { name: "Escalation Name2", value: 3 },
+  { name: "Escalation Name3", value: 2 },
+  { name: "Escalation Name4", value: 1 }
+];  
+
+// individual bar colors
+const barColors = ["#968BB3", "#03A9F4", "#605192", "#27BBE2", "#BAB2D0"];
+const getRandomColor = () => {
+  return barColors[Math.floor(Math.random() * barColors.length)];
+};
+const GroupedEscalationMetricsExpandView = () => {
+ const token = localStorage.getItem("access_token");
+
+  const tableRef = useRef(null);
+  const isMobile = useMediaQuery("(max-width: 600px)");
+  const [sortConfig, setSortConfig] = useState({ key: "", direction: "asc" });
+  const [isNavigating, setIsNavigating] = useState(false);
+  const navigate = useNavigate();
+  const storedUser = localStorage.getItem("username")
+  console.log(storedUser);
+  const location = useLocation();
+  console.log('location',location.state)
+  const message = location.state.dataIntent;
+  const [dataIntent, setDataIntent]  = useState([]);
+//   const dataIntent = location?.dataIntent || []
+  console.log('data',dataIntent);
+useEffect(() => { 
+    console.log('message',message);
+    if (Array.isArray(message) && message.length>0) {
+        setDataIntent(message);
+
+    }
+    // if (data.grouped_escalation_metrics) {
+    //    const intentsArray = data.grouped_escalation_metrics.map((item) => ({
+    //   name: item.Escalation_Classification,
+    //   value: item.Escalation_Count,
+    //   color: barColors[Math.floor(Math.random() * barColors.length)],
+    // }));
+    //   console.log(intentsArray);
+    //   setDataIntentArray(intentsArray.length)
+      //setDataIntent(location.state);
+    
+  }, []);
+    const handleLogout = () => {
+    console.log('data')
+    localStorage.clear();  // Clears all stored data
+    sessionStorage.clear(); // Clears session storage (optional);
+      localStorage.removeItem("access_token");
+
+    navigate("/login");
+    // Redirect to login page (update path as needed)
+  };
+
+  return (
+
+    <div>
+      <Box sx={{ backgroundColor: '#ffffff', padding: 2.5, boxShadow: '0px 4px 4px 0px #00000050', position: 'sticky', top: 0, zIndex: 1 }}>
+        <header className="headmain" >
+          <div>
+            <img src={companyLogo} alt="Company Logo" style={{}} />
+          </div>
+          <div>
+            <text className='comname hide-on-small'>
+              Conversation Analysis and Customer Experience Scoring Tool
+            </text>
+          </div>
+          <div className="userbox" >
+            <img src={Acouser} alt="user" />
+            <div>
+              {/* <h6 style={{border:'none',fontSize:10,fontWeight:400,color:'#2C2C2C'}}>Manager</h6> */}
+              <select className="dropdowncs" onChange={(e) => {
+                if (e.target.value === "Logout") {
+                  handleLogout();
+                }
+              }}>
+                <option value="">{storedUser} </option>
+                <option value="Logout">Logout</option>
+                {/* <option value="option2">Option 2</option> */}
+              </select>
+            </div>
+          </div>
+        </header>
+      </Box>
+      <Box sx={{ backgroundColor: '#F5F4F9', padding: 3 }}>
+        <div style={{ display: 'flex', textAlign: 'center', justifyContent: 'center' }}>
+          <text className='comname1 hide-on-big' >
+            Conversation Analysis and Customer Experience Scoring Tool
+          </text>
+        </div>
+
+        <Box sx={{ margin: 3 }}>
+          <div role="presentation"  onClick={() => {
+    const start = localStorage.getItem("start");
+    const end = localStorage.getItem("end");
+
+    if (start  && end) {
+      navigate("/dashboard", { state: { triggerFetch: true } });
+    } else {
+      navigate("/dashboard", { state: { triggerFetch: false } });
+    }
+  }}>
+            <Breadcrumbs aria-label="breadcrumb">
+              <Link style={{ color: "#737277", textDecoration: 'none' }} href="/dashboard">
+                Dashboard
+              </Link>
+
+              <Typography sx={{ color: '#4f2580' }}>Grouped Escalation Metrics Expanded View</Typography>
+            </Breadcrumbs>
+          </div>
+        </Box>
+<Box sx={{ margin: 3 }}>
+ <Card className="card">
+      <div className="header">
+      <Typography variant="h6" gutterBottom className="card-title">
+Grouped Escalation Metrics     
+ </Typography>
+        </div>
+       {/* <div style={{ overflowX: "auto", width: "100%" }}>
+    <div style={{ width: `${dataIntent.length * 100}px`, minWidth: "100%", height: "300px" }}> */}
+        <ResponsiveContainer className="chart-container-expanded">
+  <BarChart
+    layout="vertical"
+    data={sampleData}
+    barSize={20}
+    barCategoryGap="30%"
+    margin={{ top:0, right: 50, left: 20, bottom: 30 }}
+  >
+    <CartesianGrid strokeDasharray="3 3" />
+
+    {/* YAxis now becomes the category axis */}
+    <YAxis
+      type="category"
+      dataKey="name"
+      tick={{ fontSize: 14 }}
+      width={200}
+    />
+
+    {/* XAxis for the value */}
+    <XAxis type="number" />
+
+    <Tooltip    cursor={{ fill: 'transparent' }}
+/>
+
+    <Bar dataKey="value">
+      {sampleData.map((entry, index) => (
+        <Cell
+          key={`cell-${index}`}
+          fill={barColors[index]}
+        //  onClick={() => handleClick(entry)}
+          cursor="pointer"
+        />
+      ))}
+      <LabelList dataKey="value" position="right" />
+    </Bar>
+  </BarChart>
+</ResponsiveContainer>
+
+      {/* <ResponsiveContainer className="chart-container" >
+        <BarChart
+          data={dataIntent}
+          barSize={20} // Reduced bar width
+          margin={{ top: 20, right: 50, left: 10, bottom: 50 }}
+        >
+          <CartesianGrid strokeDasharray="3 3" />
+
+          <XAxis dataKey="name" interval={0} tick={{ fontSize: 12 }} > */}
+            {/* <Label
+              value=""
+              
+              offset={-10}
+              position="insideBottom"
+            /> */}
+          {/* </XAxis>
+
+
+          <YAxis>
+            <Label
+              value=""
+              angle={-90} // Keep vertical rotation
+              position="insideLeft" // Inside the Y-axis
+              dx={-20} // Moves the text left or right (negative = left, positive = right)
+              dy={93} // Moves the text downward
+              className="y-axis-label"
+            />
+          </YAxis>
+          <Tooltip content={<CustomTooltip />} /> */}
+          {/* Bars with Individual Colors */}
+          {/* <Bar dataKey="value">
+            {dataIntent.map((entry, index) => (
+              <Cell key={`cell-${index}`} fill={barColors[index]} onClick={() => handleClick(entry)} cursor="pointer"/>
+            ))}
+            <LabelList dataKey="value" position="top" />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer> */}
+{/* </div>
+</div> */}
+      {/* Bottom section for Total Conversations & Intent Types */}
+      {/* <Grid container spacing={2} mt={2} justifyContent="space-between">
+        <Grid item>
+          <div className="info-box">
+            <Typography variant="h6" className="total-conversations">
+              {totalConversations}
+            </Typography>
+            <Typography variant="body2" className="total-conversations-text">
+              Total Conversations
+            </Typography>
+          </div> */}
+        {/* </Grid> */}
+        {/* <Grid item>
+          <div className="info-box">
+            <Typography variant="h6" className="intent-types">
+              {dataIntentLength}
+            </Typography>
+            <Typography variant="body2" className="total-conversations-text">
+              Intent Types
+            </Typography>
+          </div>
+        </Grid> */}
+      {/* </Grid> */}
+    </Card>
+        </Box>
+      </Box>
+      
+    </div>
+  );
+}
+export default GroupedEscalationMetricsExpandView;

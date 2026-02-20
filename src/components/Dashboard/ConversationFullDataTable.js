@@ -24,11 +24,14 @@ import ExpandIcon from "@mui/icons-material/Fullscreen";
 import SearchIcon from "@mui/icons-material/Search";
 import * as XLSX from "xlsx";
 import { saveAs } from "file-saver";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import {  useLocation, useNavigate } from "react-router-dom";
+import Link from "@mui/material/Link";
+
 import companyLogo from "../../assets/logo 1.png"; // Company logo
 import Acouser from "../../assets/Account circle.png";
 // import Jsonimg from "../../assets/JSON.png";
 import dayjs from 'dayjs';
+import { Pageview } from "@mui/icons-material";
 
 const ConversationFullDataTable = () => {
      const token = localStorage.getItem("access_token");
@@ -46,6 +49,7 @@ const ConversationFullDataTable = () => {
   const actionItem = location.state?.filterValue || '';
   const action = location.state?.action || '';
  const fromDate = location.state?.fromDate ;
+ const dashboardData = location.state?.dashboardData;
  const toDate = location.state?.toDate;
  const filteredColumName = location.state?.filterColumn;
  const entryName = location.state?.entry;
@@ -53,9 +57,12 @@ const ConversationFullDataTable = () => {
 // const normalizedToDate = dayjs(toDate);
  const count = location.state?.count|| '';
    const [totalCount, setTotalCount] = useState(count);
+console.log("Current path:", location.pathname);
 
   console.log(actionItem);
-  console.log(message)
+  console.log(message);
+    const fromPage = location.state?.from;
+
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [ConvIds, setConversationIds] = useState([])
@@ -149,6 +156,9 @@ const [page, setPage] = useState(0);
     setLoading(false);
  }
   useEffect(() => {
+    console.log(action)
+      // if (!action || !actionItem || !originalData.length) return;
+
     if (action === 'filter') {
    const normalizedTarget = actionItem.toLowerCase().replace(/\s|_/g, '');
       const actionFiltered = originalData.filter((item) =>
@@ -208,13 +218,23 @@ const [page, setPage] = useState(0);
           );
       setFilteredByActionData(actionFiltered);
     } else if (action === 'viewAll') {
+      console.log(originalData);
       setFilteredByActionData(originalData); // Show all
-    } else {
+    }  else if (action === 'GroupedEscalationView') {
+   const normalizedTarget = actionItem;
+   console.log(normalizedTarget);
+      const actionFiltered = originalData.filter(
+        (item) => item.Escalation_Trigger === normalizedTarget
+
+          );
+      setFilteredByActionData(actionFiltered);
+    }else {
       setFilteredByActionData([]); // No match
     }
-  }, [action, originalData]);
+  }, [action, actionItem,originalData]);
 
   useEffect(() => {
+    console.log('filtered',filteredByActionData)
     if (searchTerm.trim() === "") {
       setData(filteredByActionData); // Show all parsed data when search is empty
     } else {
@@ -239,7 +259,7 @@ const [page, setPage] = useState(0);
       },
     };
 
-    fetch("https://sincera-prod.amelia.com/api/conversation-details/" + row.Conversation_ID, requestOptions)
+    fetch("https://ameliaapp.sincera.net/dev/api/conversation-details/" + row.Conversation_ID, requestOptions)
       .then((response) => {
                 if(response.status === 401) {
                       localStorage.clear();  // Clears all stored data
@@ -288,7 +308,7 @@ const [page, setPage] = useState(0);
     //   let  columnName = 'custom_intent_initiated'
     // }
 
-    fetch(`https://sincera-prod.amelia.com/api/get-metrics-filtered-analytics-data-paginated?start_date=${fromDate}&end_date=${toDate}&page=${Noofpage}&page_size=${rowsPerPage}&filter_column_name=${filteredColumName}&filter_column_value=${entryName}`, requestOptions)
+    fetch(`https://ameliaapp.sincera.net/dev/api/get-metrics-filtered-analytics-data-paginated?start_date=${fromDate}&end_date=${toDate}&page=${Noofpage}&page_size=${rowsPerPage}&filter_column_name=${filteredColumName}&filter_column_value=${entryName}`, requestOptions)
       .then((response) =>{
                 if(response.status === 401) {
                       localStorage.clear();  // Clears all stored data
@@ -476,12 +496,13 @@ const [page, setPage] = useState(0);
           </text>
         </div>
 
-        <Box sx={{ margin: 3 }}>
+        {/* <Box sx={{ margin: 3 }}>
           <div role="presentation"  onClick={() => {
     const start = localStorage.getItem("start");
     const end = localStorage.getItem("end");
 
     if (start  && end) {
+      // if(Pageview === 'Full' )
       navigate("/dashboard", { state: { triggerFetch: true } });
     } else {
       navigate("/dashboard", { state: { triggerFetch: false } });
@@ -491,12 +512,80 @@ const [page, setPage] = useState(0);
               <Link style={{ color: "#737277", textDecoration: 'none' }} href="/dashboard">
                 Dashboard
               </Link>
-
+ {fromPage === "expandView" && (
+        <Link
+          style={{ color: "#737277", textDecoration: "none", cursor: "pointer" }}
+          // onClick={() => navigate("/groupedEscalationMetricsExpandView")}
+          onClick={() => {
+    const start = localStorage.getItem("start");
+    const end = localStorage.getItem("end");
+   console.log(start,end)
+    if (start  && end) {
+      navigate("/groupedEscalationMetricsExpandView", { state: { data:dashboardData , fromDate: start ,toDate:end} });
+    } else {
+      console.log('dahboard')
+      navigate("/dashboard", { state: { triggerFetch: false } });
+    }
+  }}
+        >
+          Expand View
+        </Link>
+      )}
               <Typography sx={{ color: '#4f2580' }}>Conversations Table</Typography>
             </Breadcrumbs>
           </div>
-        </Box>
+        </Box> */}
 
+<Box sx={{ margin: 3 }}>
+  <Breadcrumbs aria-label="breadcrumb">
+
+    {/* Dashboard breadcrumb */}
+    <Link
+      sx={{ color: "#737277", textDecoration: "none", cursor: "pointer" }}
+      onClick={() => {
+        const start = localStorage.getItem("start");
+        const end = localStorage.getItem("end");
+
+        navigate("/dashboard", {
+          state: { triggerFetch: !!(start && end) }
+        });
+      }}
+    >
+      Dashboard
+    </Link>
+
+    {/* Expand View breadcrumb */}
+    {dashboardData && (
+      <Link
+        sx={{ color: "#737277", textDecoration: "none", cursor: "pointer" }}
+        onClick={() => {
+          const start = localStorage.getItem("startDate");
+          const end = localStorage.getItem("endDate");
+
+          // if (start && end) {
+            navigate("/groupedEscalationMetricsExpandView", {
+              state: {
+                data: dashboardData,
+                fromDate: start,
+                toDate: end
+              }
+            });
+          // } else {
+          //   navigate("/dashboard", { state: { triggerFetch: false } });
+          // }
+        }}
+      >
+        Expand View
+      </Link>
+    )}
+
+    {/* Current page (no click) */}
+    <Typography sx={{ color: "#4f2580" }}>
+      Conversations Table
+    </Typography>
+
+  </Breadcrumbs>
+</Box>
 
         <Box sx={{ display: "flex", justifyContent: "center", margin: 3 }}>
 
@@ -601,6 +690,11 @@ const [page, setPage] = useState(0);
         🔍 Showing filtered results for: <strong>Grouped Escalation Metrics :{actionItem}</strong>
       </Typography>
     )}
+    {action === 'GroupedEscalationView' && actionItem && (
+      <Typography variant="subtitle1" sx={{ mb: 2, color: '#555', fontWeight: '500' }}>
+        🔍 Showing filtered results for: <strong>Grouped Escalation Metrics :{actionItem}</strong>
+      </Typography>
+    )}
      {action === 'GroupedMisunderstanding' && actionItem && (
       <Typography variant="subtitle1" sx={{ mb: 2, color: '#555', fontWeight: '500' }}>
         🔍 Showing filtered results for: <strong>Grouped Escalation Metrics :{actionItem}</strong>
@@ -611,8 +705,9 @@ const [page, setPage] = useState(0);
         🔍 Showing filtered results for: <strong>{action}: {actionItem}</strong>
       </Typography>
     )}
-              <TableContainer >
-                 {actionItem !== '' && <TablePagination stickyHeader
+              <TableContainer > 
+                 {/* {actionItem !== '' && */}
+                  <TablePagination stickyHeader
                               rowsPerPageOptions={[5, 10, 25, 50, 100]}
                               component="div"
                               count={totalCount}
@@ -635,7 +730,7 @@ const [page, setPage] = useState(0);
                                 setPage(0); // reset to first page
                               }}
                             />
-}
+{/* } */}
                 <Table >
                   <TableHead>
                     <TableRow sx={{ backgroundColor: "#7D6DB1" }}>

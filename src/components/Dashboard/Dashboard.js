@@ -86,7 +86,7 @@ console.log(token);
         };
 
         const response = await fetch(
-          `https://sincera-prod.amelia.com/api/get-analysis-dates-from-db`,
+          `https://ameliaapp.sincera.net/dev/api/get-analysis-dates-from-db`,
           requestOptions
         );
 

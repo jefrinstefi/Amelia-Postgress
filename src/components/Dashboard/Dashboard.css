@@ -23,3 +23,14 @@
     padding-bottom: 30px;
     
   }  
+
+  .custom-tooltip {
+  background: #fff;
+  padding: 8px 10px;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  font-size: 14px;
+  font-weight: 600;
+  color: #616163;
+  white-space: nowrap;
+}

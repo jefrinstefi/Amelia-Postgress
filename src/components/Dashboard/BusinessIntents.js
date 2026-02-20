@@ -45,12 +45,6 @@ const BusinessIntents = ({ data ,fromDate, toDate }) => {
   }, [data]);
   const handleClick = (entry) => {
     console.log('clicked', entry);
-   
-    // const fromDate = localStorage.getItem('startDate');
-    // const toDate = localStorage.getItem('endDate');
-    // const toDateString = dayjs(toDate);
-    // const fromDateString = toDateString.subtract(7, "day");
-    //   const fromDate = fromDateString.format('MM/DD/YYYY') + " 00:00";
       const toDateString = toDate.format('YYYY-MM-DD') + " 23:59";
 const fromDateString = fromDate.format('YYYY-MM-DD') + " 00:00";
         
@@ -65,7 +59,7 @@ const fromDateString = fromDate.format('YYYY-MM-DD') + " 00:00";
     let pageData = localStorage.getItem('currentpageNumber');
     let rowsPerPage = localStorage.getItem('rowsperpage');
 
-    fetch(`https://sincera-prod.amelia.com/api/get-metrics-filtered-analytics-data-paginated?start_date=${fromDateString}&end_date=${toDateString}&page=${pageData}&page_size=${rowsPerPage}&filter_column_name=custom_intent_initiated&filter_column_value=${entry.originalValue}`, requestOptions)
+    fetch(`https://ameliaapp.sincera.net/dev/api/get-metrics-filtered-analytics-data-paginated?start_date=${fromDateString}&end_date=${toDateString}&page=${pageData}&page_size=${rowsPerPage}&filter_column_name=custom_intent_initiated&filter_column_value=${entry.originalValue}`, requestOptions)
       .then((response) =>{
                 if(response.status === 401) {
                       localStorage.clear();  // Clears all stored data
@@ -172,29 +166,7 @@ const fromDateString = fromDate.format('YYYY-MM-DD') + " 00:00";
           No business intents found.
         </Typography>
       )}
-      {/* Bottom section for Total Conversations & Intent Types */}
-      {/* <Grid container spacing={2} mt={2} justifyContent="space-between">
-        <Grid item>
-          <div className="info-box">
-            <Typography variant="h6" className="total-conversations">
-              {totalConversations}
-            </Typography>
-            <Typography variant="body2" className="total-conversations-text">
-              Total Conversations
-            </Typography>
-          </div>
-        </Grid>
-        <Grid item>
-          <div className="info-box">
-            <Typography variant="h6" className="intent-types">
-              {dataIntentLength}
-            </Typography>
-            <Typography variant="body2" className="total-conversations-text">
-              Intent Types
-            </Typography>
-          </div>
-        </Grid>
-      </Grid> */}
+     
     </Card>
   );
 };

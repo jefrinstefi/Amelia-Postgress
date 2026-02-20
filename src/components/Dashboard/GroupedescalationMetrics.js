@@ -13,6 +13,8 @@ import {
   Cell,
   Tooltip
 } from "recharts";
+import IconButton from '@mui/material/IconButton';
+import ExpandIcon from "@mui/icons-material/Fullscreen";
 import { useNavigate } from "react-router-dom";
 import dayjs from "dayjs";
 
@@ -29,13 +31,12 @@ const GroupedEscalationMetrics = ({ data ,fromDate, toDate}) => {
   const [dataIntent, setDataIntent]  = useState([]);
   const [dataIntentLength,setDataIntentArray] = useState(0)
 const token = localStorage.getItem("access_token");
-
-  useEffect(() => { 
+useEffect(() => { 
     console.log(data);
     if (data.grouped_escalation_metrics) {
        const intentsArray = data.grouped_escalation_metrics.map((item) => ({
       name: item.Escalation_Classification,
-      value: item.Escalation_Count,
+      value: item.Percentage_of_Total,
       color: barColors[Math.floor(Math.random() * barColors.length)],
     }));
       console.log(intentsArray);
@@ -45,32 +46,49 @@ const token = localStorage.getItem("access_token");
   }, [data]);
 
 
-const CustomTooltip = ({ active, payload }) => {
+// const CustomTooltip = ({ active, payload }) => {
+//   if (active && payload && payload.length) {
+//     const { name, value } = payload[0].payload; // <-- guaranteed correct
+//     return (
+//       <div
+//         className="custom-tooltip"
+//         style={{
+//           background: "#e41c1c",
+//           fontWeight: 600,
+//           letterSpacing: 0.5,
+//           color: "#616163",
+//           fontSize: 14,
+//         }}
+//       >
+//         <p style={{ color: "#616163", margin: "0" }}>
+//           <strong>Escalation:</strong> {name}
+//         </p>
+//         <p style={{ color: "#616163", margin: "0" }}>
+//           <strong>Score:</strong> {value}
+//         </p>
+//       </div>
+//     );
+//   }
+//   return null;
+// };
+ const CustomTooltip = ({ active, payload }) => {
   if (active && payload && payload.length) {
+    // const escalationName = label.split('-');
+    // const [ misunderstanding] = label.split('-');
     const { name, value } = payload[0].payload; // <-- guaranteed correct
+
     return (
-      <div
-        className="custom-tooltip"
-        style={{
-          background: "#fff",
-          fontWeight: 600,
-          letterSpacing: 0.5,
-          color: "#616163",
-          fontSize: 14,
-        }}
-      >
-        <p style={{ color: "#616163", margin: "0" }}>
-          <strong>Escalation:</strong> {name}
-        </p>
-        <p style={{ color: "#616163", margin: "0" }}>
-          <strong>Score:</strong> {value}
-        </p>
+      <div className="custom-tooltip" style={{ background: '#fff', fontWeight:600,letterSpacing:0.5,color: '#616163',fontSize:14}}>
+        {/* <p style={{ color: "#616163", margin: "0" }}><strong>Frustration:</strong> {frustration}</p> */}
+        <p style={{ color: "#616163", margin: "0" }}><strong>Escalation:</strong> {name}</p>
+
+        <p style={{ color: "#616163", margin: "0" }}><strong>Score:</strong> {value} %</p>
       </div>
     );
   }
+
   return null;
 };
-
 
 //   const handleClick = (entry) => {
 //     console.log('clicked', entry);
@@ -91,7 +109,7 @@ const fromDateString = fromDate.format('YYYY-MM-DD') + " 00:00";
         };
     let pageData = localStorage.getItem('currentpageNumber');
     let rowsPerPage = localStorage.getItem('rowsperpage');
-        fetch(`https://sincera-prod.amelia.com/api/get-metrics-filtered-analytics-data-paginated?start_date=${fromDateString}&end_date=${toDateString}&page=${pageData}&page_size=${rowsPerPage}&filter_column_name=Escalation_Classification&filter_column_value=${entry.name}`, requestOptions)
+        fetch(`https://ameliaapp.sincera.net/dev/api/${entry.name}/get-grouped-escalation-reason-metrics?start_date=${fromDateString}&end_date=${toDateString}`, requestOptions)
           .then((response) => {
                 if(response.status === 401) {
                       localStorage.clear();  // Clears all stored data
@@ -103,10 +121,10 @@ const fromDateString = fromDate.format('YYYY-MM-DD') + " 00:00";
                return response.json()})
           .then((result) => {
             console.log('result1', result);
-            if (result.status === 'success' && result.results.length>0) {
+            if (result.grouped_escalation_metrics.length>0) {
               // setIsNavigating(false);
     
-              navigate('/conversationTable', { state: { message: result.results,  action: "GroupedEscalation",filterValue: entry.name , count:entry.value,fromDate: fromDateString ,toDate:toDateString, entry:entry.name,filterColumn:"Escalation_Classification" } });
+              navigate('/groupedEscalationMetricsExpandView',{ state: { data:result.grouped_escalation_metrics, fromDate: fromDateString ,toDate:toDateString,page:'Sub'} });
     
             }
     
@@ -128,10 +146,22 @@ const fromDateString = fromDate.format('YYYY-MM-DD') + " 00:00";
     }
 
   }
+
+   const navigateToExpandPage = () => {
+    window.scroll(0, 0);
+    const toDateString = toDate.format('YYYY-MM-DD') + " 23:59";
+ const fromDateString = fromDate.format('YYYY-MM-DD') + " 00:00";
+     navigate('/groupedEscalationMetricsExpandView', { state: { data:dataIntent , fromDate: fromDateString ,toDate:toDateString,page:'Full'} });
+             }
   return (
     <Card className="card" >
+      <div className="header">
       <Typography variant="h6" gutterBottom className="card-title">
 Grouped Escalation Metrics      </Typography>
+ <IconButton onClick={navigateToExpandPage}>
+                      <ExpandIcon sx={{ color: "#7D6DB1" }} />
+                    </IconButton>
+                    </div>
        <div style={{ overflowX: "auto", width: "100%" }}>
     <div style={{ width: `${dataIntent.length * 100}px`, minWidth: "650px", height: "300px" }}>
         <ResponsiveContainer className="chart-container">
@@ -155,7 +185,7 @@ Grouped Escalation Metrics      </Typography>
     {/* XAxis for the value */}
     <XAxis type="number" />
 
-    <Tooltip content={<CustomTooltip />}   cursor={{ fill: 'transparent' }}
+    <Tooltip content={<CustomTooltip />}   cursor={true}
 />
 
     <Bar dataKey="value">
@@ -167,10 +197,22 @@ Grouped Escalation Metrics      </Typography>
           cursor="pointer"
         />
       ))}
-      <LabelList dataKey="value" position="right" />
+      <LabelList dataKey="value" position="right" formatter={(value) => `${value}%`}/>
     </Bar>
   </BarChart>
 </ResponsiveContainer>
+<Typography
+  variant="caption"
+  sx={{
+    display: "block",
+    mt: "60px",
+    ml: "50px",
+    color: "#6B6B6B",
+    fontSize: "15px"
+  }}
+>
+  * Percentages shown are out of total conversations
+</Typography>
 
       {/* <ResponsiveContainer className="chart-container" >
         <BarChart

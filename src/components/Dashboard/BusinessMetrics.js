@@ -117,21 +117,7 @@ const BusinessMetricsChart = (message) => {
         setChartData(transformed);
       }
     }, [message]);
-  //   const CustomTooltip = ({payload }) => {
-  //     if (sentimentLoaded &&payload.length) {
-  //      const { message_id, sentiment } = payload[0].payload; // Extract values dynamically
- 
-  //      return (
-  //  <div style={{ background: "#968BB3", padding: "10px 16px", borderRadius: "5px" }}>
- 
-  //  <p style={{ color:"#fff" ,margin:"0"}}>{`Msg_id : ${message_id}`}</p>
-  //  <p style={{ color: "#fff" ,margin:"0"}}>{`Sentiment : ${sentiment}`}</p>
-  //  </div>
-  //      );
-  //     }
-  //    return null;
-  //  };
-    // const conversations = "238 30 con";
+  
     
 const filteredLegendItems = legendItems.filter(item =>
   chartData.some(entry => entry[item.key] > 0)
@@ -266,22 +252,11 @@ const filteredLegendItems = legendItems.filter(item =>
     <Card className="card">
       {/* <CardContent> */}
         <Typography variant="h6" gutterBottom  className="card-title"
-          // variant={isMobile ? 'subtitle1' : 'h6'}
-          // fontWeight={600}
-          // gutterBottom
-          // color="#616163"
+          
         >
           Business Metrics
         </Typography>
-        {/* <Box
-          sx={{
-            width: '100%',
-             overflowX: "auto",
-    overflowY: "auto",
-            height: isMobile ? 340 : isTablet ? 360 : 300,
-           
-          }}
-        > */}
+       
                <div style={{ overflowX: "auto", width: "100%" }}>
 
             <div style={{ width: `${chartData.length * 100}px`, minWidth: "650px", height: "300px" }}>
@@ -300,9 +275,7 @@ const filteredLegendItems = legendItems.filter(item =>
               <CartesianGrid strokeDasharray="none" vertical={false} />
               <XAxis
   interval="preserveStartEnd"   // show start and end only
-  // tick={{ fontSize: 10, fill: '#333' }}
-  // tickLine={false}
-  // axisLine={{ stroke: '#616163', strokeWidth: 2 }}
+ 
   angle={-45}                  // rotate to avoid overlap
   textAnchor="end"
                 dataKey="stored"
